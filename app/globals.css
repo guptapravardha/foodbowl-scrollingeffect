@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+    /* Lenis drives real scrolling; this is just a sane fallback for users
+       who land with JS disabled or before hydration. */
+  }
+
+  body {
+    @apply bg-brown-950 text-cream-100 font-body antialiased overflow-x-hidden;
+  }
+
+  /* Hide the native scrollbar so Lenis feels seamless. Keyboard scrolling
+     and focus order are unaffected — only the visual track is hidden. */
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  html {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer utilities {
+  .text-stroke-beige {
+    -webkit-text-stroke: 1px #c9a879;
+  }
+
+  /* Respect reduced-motion preferences: kill the ambient steam loop and any
+     decorative CSS animation, the scroll-driven GSAP timeline already reads
+     this media query separately in lib/Animations.ts */
+  @media (prefers-reduced-motion: reduce) {
+    .motion-safe-only {
+      animation: none !important;
+    }
+  }
+}
